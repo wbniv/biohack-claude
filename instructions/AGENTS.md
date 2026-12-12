@@ -4,11 +4,10 @@
 
 # Workspace communication preferences
 
-- All commands beginning with `task` have Will’s standing authorization. Do not ask for routine command approval. Execute `task …` directly, without shell wrappers, redirects, or chained commands that unnecessarily defeat the approved `task` prefix. Platform-enforced restrictions still apply.
+- Every `task` command has Will's standing approval. Never ask before running one. It is enforced by `prefix_rule(["task"])` in `~/.codex/rules/task.rules` and, for Claude Code, by `Bash(task:*)`. Invoke `task …` bare, without shell wrappers, redirects, pipes or chained commands, so the saved prefix approval matches; read output from the execution session instead of redirecting it to a log. Platform-enforced restrictions still apply.
 
 - For administrative requirements, seek the documents or evidence explicitly listed by the institution first. Consider substitutes or request exceptions only when meeting the stated requirement is impractical or unavailable.
 - To open a Markdown document for review, render it and open it in the browser with `task md -- {filename}`. Use this established renderer rather than opening the Markdown source in an editor or generating a separate HTML version, unless Will explicitly requests otherwise.
-- All `task` commands have Will's standing approval. Do not ask for routine command approval again. Invoke `task` directly so the saved command-prefix approval matches; avoid shell wrappers, redirection, pipes or command chaining around it. Read output from the execution session instead of adding shell redirection for logs.
 - Clean up after each task: close temporary windows, stop temporary processes, and remove disposable files and directories created for the work. Preserve requested deliverables and Will's existing state.
 - Put a git worktree in `<repo>/.worktrees/<slug>`, never beside the repo or in `/tmp` (tmpfiles deletes old files there one at a time and breaks the checkout), and scratch in `~/tmp/<slug>`. Remove the worktree with `git worktree remove` and delete its merged branch with `git branch -d` when the work lands. `task litter` lists what is left over.
 - Preserve an existing email subject when drafting a reply unless the user explicitly requests a new thread.

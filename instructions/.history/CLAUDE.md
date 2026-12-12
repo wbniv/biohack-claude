@@ -1,9 +1,15 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/biohack-claude/commit/a46c699) | instructions: resync after litter step 7 (worktrees.md, CLAUDE.md core, AGENTS.md bullet) |
 | [2026-12-12](https://github.com/wbniv/biohack-claude/commit/e54cf0e) | Resync instructions/ and the tiered-todo bundle after CLAUDE.md step 6 |
 | [2026-12-12](https://github.com/wbniv/biohack-claude/commit/bff2452) | house-rules plugin and instructions/ reference copy |
 
 <!--history-meta v1
+a46c699	author	Will Norris
+a46c699	added	3
+a46c699	deleted	2
+a46c699	files	1
+a46c699	body	Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPQ8TAesjzbLaCmmm9
 e54cf0e	author	Will Norris
 e54cf0e	added	13
 e54cf0e	deleted	70

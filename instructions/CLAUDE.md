@@ -98,6 +98,8 @@ in a directory, and why.
 
 **Use `task <name>` over raw commands.** Check `Taskfile.yml` first. Only fall back to raw commands when no task entry covers it.
 
+**Every `task` command has standing approval.** Never ask before running one. It is enforced by `Bash(task:*)` in `~/.config/claude/will/settings.json` and by `prefix_rule(["task"])` in Codex's [`~/.codex/rules/task.rules`](.codex/rules/task.rules); run `task …` bare, without shell wrappers, pipes, redirects or chained commands, so the prefix match applies. Platform-enforced restrictions still apply.
+
 **Every Claude Code hook is listed in [`python-tui-lib/docs/hook-registry.md`](python-tui-lib/docs/hook-registry.md).** Add its row in the same commit that wires it; `task claude:hooks` fails on a wired hook without one.
 
 **python-tui-lib is the shared script and hook library.** Reference scripts and hooks via `../python-tui-lib/` — never copy them into a project. One fix → one place → all projects stay consistent. Wire hooks directly (`bash $HOME/python-tui-lib/hooks/<name>.sh`); there is no checksum/verifier indirection.
