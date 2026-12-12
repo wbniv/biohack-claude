@@ -37,7 +37,7 @@ _Nothing recorded yet._
 _Auto-added from plan "Out of scope"/"Deferred" sections at commit time. Triage each into M1/M2/etc. and delete it here — it will not come back._
 
 <!-- BEGIN auto-captured-deferrals (managed by audit-plan-deferrals.sh — triage these into the curated sections above; the fingerprint ledger means a deleted item is NOT re-added) -->
-- [ ] **(triage)** `bundle-tiered-todo.sh` also reads `~/.claude`; same fix, separate change. — _from [2026-12-12-share-claude-instructions.md](docs/plans/2026-12-12-share-claude-instructions.md)_  <!-- fp:4ea2a81c69aa42e9 -->
+- ✅ 2026-12-12 — [tiered-todo-config-dir] `bundle-tiered-todo.sh` reads `$CLAUDE_CONFIG_DIR` and inlines `rules/process/`. See [plan](docs/plans/2026-12-12-share-claude-instructions.md).
 - [ ] **(triage)** A hooks plugin for `md-nbsp-lint`, `convention-pointer` and `tf-blocker` (they depend on python-tui-lib). — _from [2026-12-12-share-claude-instructions.md](docs/plans/2026-12-12-share-claude-instructions.md)_  <!-- fp:84c0fecddef87521 -->
 - [ ] **(triage)** Automatic updates via a SessionStart hook, as the prior art does. — _from [2026-12-12-share-claude-instructions.md](docs/plans/2026-12-12-share-claude-instructions.md)_  <!-- fp:024b83269c118115 -->
 <!-- END auto-captured-deferrals -->
