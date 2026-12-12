@@ -1,0 +1,264 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>/claude — house-rules card (mockup)</title>
+<style>
+    /* page-scoped overrides — Inter + wider canvas */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #F7F4F0;
+      max-width: 800px;
+      margin-top: 1rem;
+    }
+
+    /* ── CSS custom props ───────────────────────────────── */
+    .page {
+      --surface:  #FFFFFF;
+      --border:   #E3DDD8;
+      --border2:  #CEC8C2;
+      --muted:    #6B6560;
+      --accent:   #C96442;
+    }
+
+    /* ── Back link ──────────────────────────────────────── */
+    .back-link {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-family: 'Dune Rise', system-ui, sans-serif;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      text-decoration: none;
+      margin-bottom: 2rem;
+      padding: 0.35rem 0.65rem 0.35rem 0.55rem;
+      border: 1px solid rgba(201, 100, 66, 0.35);
+      border-radius: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .back-link:hover {
+      background: rgba(201, 100, 66, 0.08);
+      border-color: var(--accent);
+      color: #B05535;
+    }
+    .back-link .arrow { margin-right: 0.4rem; }
+
+    /* ── Header ─────────────────────────────────────────── */
+    .page header { margin-bottom: 3rem; }
+
+    .page-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+      background: var(--accent);
+      padding: 0.75rem 1.25rem 0.75rem 0.85rem;
+      border-radius: 14px;
+    }
+    .logomark { width: 44px; height: 44px; display: block; flex-shrink: 0; }
+    .page-title-row h1 { margin: 0 !important; color: #FFF8F5; }
+
+    .page h1 {
+      font-size: 1.625rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      border: none;
+      text-transform: none;
+      margin: 0 0 0.5rem;
+      padding: 0;
+    }
+
+    .byline {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin: 0 0 1.75rem;
+    }
+    .byline a { color: var(--accent); text-decoration: none; }
+    .byline a:hover { color: #B05535; text-decoration: underline; }
+
+    /* ── Global install ─────────────────────────────────── */
+    .global-install {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      display: inline-block;
+      max-width: 100%;
+    }
+    .global-install pre {
+      overflow-x: auto;
+    }
+    .global-install .label {
+      font-size: 0.675rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    .global-install pre {
+      margin: 0;
+      font-family: 'SF Mono', 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: #1A1714;
+    }
+
+    /* ── Categories ─────────────────────────────────────── */
+    .category { margin-bottom: 2.25rem; }
+    .category:first-of-type { margin-top: 1.75rem; }
+
+    .page h2 {
+      font-size: 0.675rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      font-weight: 500;
+      border: none;
+      margin: 0 0 1rem;
+      padding: 0;
+    }
+
+    /* ── Plugin cards ───────────────────────────────────── */
+    .plugin-grid { display: grid; gap: 0.625rem; }
+
+    .plugin {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.125rem 1.375rem 1.25rem;
+      transition: border-color 0.15s ease;
+      min-width: 0;
+    }
+    .plugin:hover { border-color: var(--border2); }
+
+    .plugin.featured {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(201, 100, 66, 0.06), var(--surface));
+      padding: 1.5rem 1.5rem 1.625rem;
+    }
+    .plugin.featured:hover {
+      border-color: #B05535;
+      background: linear-gradient(180deg, rgba(201, 100, 66, 0.10), var(--surface));
+    }
+    .plugin.featured .plugin-name { color: var(--accent); }
+
+    .featured-flag {
+      display: inline-block;
+      font-size: 0.625rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(201, 100, 66, 0.10);
+      border: 1px solid rgba(201, 100, 66, 0.35);
+      border-radius: 4px;
+      padding: 0.15rem 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    /* ── Featured: header row with icon + name ──────────── */
+    .featured-head {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin: 0 0 0.35rem;
+    }
+    .featured-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      display: block;
+    }
+    .featured-head .plugin-name { margin: 0; }
+
+    .featured-screenshot {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      margin: 0 0 1rem;
+      background: #FFFFFF;
+    }
+
+    .plugin-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 0 0 0.35rem;
+      font-family: 'SF Mono', 'JetBrains Mono', monospace;
+      color: #1A1714;
+    }
+
+    .plugin-desc {
+      font-size: 0.825rem;
+      color: var(--muted);
+      margin: 0 0 1rem;
+      line-height: 1.55;
+    }
+
+    .plugin pre {
+      background: #F0EDE9;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.6rem 0.9rem;
+      overflow-x: auto;
+      font-family: 'SF Mono', 'JetBrains Mono', monospace;
+      font-size: 0.775rem;
+      color: #3A3530;
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* ── Source link ────────────────────────────────────── */
+    .source-link {
+      display: inline-block;
+      margin-top: 0.5rem;
+      font-size: 0.7rem;
+      font-family: 'SF Mono', 'JetBrains Mono', monospace;
+      color: var(--muted);
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.15s, color 0.15s;
+    }
+    .source-link:hover { opacity: 1; color: var(--accent); }
+    .source-link::before { content: '{ }  '; }
+
+    /* ── Footer ─────────────────────────────────────────── */
+    .page footer { margin-top: 4rem; font-size: 0.775rem; color: var(--muted); }
+    .page footer a { color: var(--muted); }
+    .page footer a:hover { color: #1A1714; }
+
+    /* ── Narrow / phone tweaks ──────────────────────────── */
+    @media (max-width: 600px) {
+      body { margin-top: 0.25rem; }
+      .back-link { margin-bottom: 1rem; }
+      .byline { margin-bottom: 0.75rem; }
+      .page header { margin-bottom: 1rem; }
+      .category:first-of-type { margin-top: 0.5rem; }
+    }
+  
+body { margin: 1rem auto; padding: 0 1.5rem; color: #2B2724; }
+.instructions p { color: var(--muted); font-size: .9rem; line-height: 1.55; }
+.instructions code { font-size: .85em; }
+.mock-note { font: 12px system-ui; color: #9a918a; margin: 2rem 0 0; }
+</style></head><body><div class="page">
+<section class="category" id="personal">
+  <h2>◆ personal</h2>
+  <div class="plugin-grid">
+    <div class="plugin">
+      <p class="plugin-name">house-rules</p>
+      <p class="plugin-desc">Will's house style as Claude Code rules — dates, links, baht amounts, document typography and print layout, plus Bash, awk, Markdown and Mermaid gotchas. One-shot installer copies them into your rules folder and self-removes.</p>
+      <pre>/plugin install house-rules@biohack-claude</pre>
+      <a class="source-link" href="#">source</a>
+    </div>
+    <div class="plugin">
+      <p class="plugin-name">statusline</p>
+      <p class="plugin-desc">Two-line status line — account, model, effort, and cwd/branch up top; context, 5h/7d rate-limit bars with reset countdown, and session cost below. One-shot installer wires it into your settings and self-removes.</p>
+      <pre>/plugin install statusline@biohack-claude</pre>
+      <a class="source-link" href="#">source</a>
+    </div>
+  </div>
+</section>
+<section class="category instructions" id="instructions">
+  <h2>▤ instructions</h2>
+  <p>The <code>CLAUDE.md</code> and rule files behind this setup, verbatim, for reference. Claude Code does not load them from the repository: copy what you want, or install the portable part with <code>house-rules</code>.</p>
+  <a class="source-link" href="#">browse on GitHub</a>
+</section>
+<p class="mock-note">Mockup: the personal group gains the generated house-rules card; the instructions section is hand-written below the generated region.</p>
+</div></body></html>

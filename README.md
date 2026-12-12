@@ -64,6 +64,17 @@ Then install any plugin individually:
 commands from Will's personal Claude Code setup. Install only if you want the same
 terminal UX (orange tab on stop, reset on prompt submit).
 
+| Plugin | What it does |
+|--------|-------------|
+| [`house-rules`](plugins/house-rules/) | Will's house style as Claude Code rules — dates, links, document typography and print layout, Bash, awk, Markdown and Mermaid gotchas. One-shot installer copies them into your `rules/` folder and self-removes. |
+
+## ▤ instructions
+
+[`instructions/`](instructions/) holds Will's `CLAUDE.md` and every rule file, verbatim,
+as reference. Claude Code **does not** load them from here: copy what you want into your
+own `rules/`, or install the portable part with `house-rules`. `AGENTS.md` and plans are
+never published. See [instructions/README.md](instructions/README.md).
+
 ## ◐ memories
 
 [`memories/`](memories/) holds Will's personal Claude Code memories — feedback
@@ -91,7 +102,7 @@ workflow. See [docs/plans/](docs/plans/) when that plan is written.
 ## Development
 
 ```bash
-task sync            # pull memories + settings from ~/.claude/
+task sync            # pull memories, settings, instructions from $CLAUDE_CONFIG_DIR (-- --only SECTION)
 task gen-marketplace # regenerate marketplace.json after plugin changes
 task publish-site    # regenerate the /claude/ plugin cards in biohack.net's Astro page
 task install-local   # install this marketplace locally for dogfooding

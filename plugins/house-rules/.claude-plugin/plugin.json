@@ -1,0 +1,9 @@
+{
+  "name": "house-rules",
+  "description": "Will's house style as Claude Code rules: dates, links, typography, print, Bash, awk. Self-removes after install.",
+  "category": "personal",
+  "author": {
+    "name": "Will Norris",
+    "url": "https://biohack.net"
+  }
+}

@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-07-19](https://github.com/wbniv/biohack-claude/commit/6e92039) | chore: repoint references after the ~/SRC → ~/ flattening |
 | [2026-06-24](https://github.com/wbniv/biohack-claude/commit/b72b2f8) | feat(site-gen): rewrite /claude/ generator to emit claude.astro cards |
 | [2026-06-24](https://github.com/wbniv/biohack-claude/commit/a9ca22c) | feat(statusline): publish the two-line status line as a marketplace plugin |
 | [2026-05-23](https://github.com/wbniv/biohack-claude/commit/f2d7607) | feat(new-installer): add skill to scaffold one-shot self-removing installers |
@@ -8,6 +9,11 @@
 | [2026-05-23](https://github.com/wbniv/biohack-claude/commit/46b2fff) | feat: initial biohack-claude marketplace |
 
 <!--history-meta v1
+6e92039	author	Will Norris
+6e92039	added	4
+6e92039	deleted	0
+6e92039	files	1
+6e92039	body	~/SRC no longer exists — project working copies live directly at ~/<name>\nand the shared docs at ~/CLAUDE.md, ~/docs/ (free-services.md moved into\ndocs/). Every surviving ~/SRC path in this repo was therefore dead.\n\nFunctional (was broken at runtime):\n- personal-config/settings.json — 13 hook commands repointed from\n  $HOME/SRC/python-tui-lib/hooks/*.sh to $HOME/python-tui-lib/hooks/*.sh;\n  every referenced script verified present on disk. Also the open-design\n  permission rationale path.\n- Taskfile.yml — `task md` called {{.HOME}}/SRC/python-tui-lib/scripts/\n  md-to-html.sh (exit 127).\n- scripts/gen-biohack-skills-page.sh — BIOHACK_NET default ${HOME}/SRC/\n  biohack.net.\n- scripts/sync-from-claude.sh — globbed loader dirs as -home-will-SRC-*,\n  which no longer exist for flat checkouts. Now globs -home-will-* and\n  strips an optional leftover SRC- segment, so legacy and flat slugs land\n  in the same memories/projects/<name> dir.\n- plugins/claude-housekeeping/skills/.../scanner.py + SKILL.md + runbooks/\n  global-hooks-baseline.md — synced from the already-fixed installed copy\n  at ~/.claude/skills/claude-housekeeping (python-tui-lib rename root, the\n  ~/*/Taskfile.yml sweep skipping hidden dirs, the dropped SRC plugins leg,\n  and the missing-path remedy now rewriting the registry path instead of\n  suggesting an ~/SRC compat symlink). Source and installed copy are now\n  byte-identical.\n\nDocumentation / memories:\n- memories/global/home_src_layout.md replaced with the corrected memory:\n  the flattening completed 2026-07-19, the compat symlink is gone, and the\n  rule is to fix stale references rather than recreate an SRC path.\n- memories/** and the generated memory-visualization.md mirrors: paths\n  flattened, and prose that only read correctly with an SRC dir rewritten\n  ("sibling projects under ~/", "the homedir-level guidance", "promoting\n  to the shared homedir CLAUDE.md").\n- plans/README.md, plugins/statusline/README.md: layout references, plus a\n  dead github.com/wbniv/SRC link now pointing at wbniv/homedir.\n- README.md: link the canonical projects.json contract — the installed\n  claude-housekeeping SKILL.md dropped its copy of that link, which left\n  the repo with no discoverable reference to it.\n\nDated records under docs/plans/, docs/transcripts/, docs/investigations/\nand .history/ sidecars keep their ~/SRC paths on purpose — they describe\nthe state at the time.\n\nCo-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_015uDBhrHoJFYhNJkNLhve4E
 b72b2f8	author	Will Norris
 b72b2f8	added	1
 b72b2f8	deleted	1

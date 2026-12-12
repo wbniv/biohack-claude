@@ -2,14 +2,14 @@ version: "3"
 
 tasks:
   sync:
-    desc: Sync memories + settings from ~/.claude/ into this repo
+    desc: "Sync memories, settings and instructions from the live Claude config into this repo (usage: task sync [-- --only memories|settings|instructions])"
     cmds:
-      - bash scripts/sync-from-claude.sh
+      - bash scripts/sync-from-claude.sh {{.CLI_ARGS}}
 
   sync-dry:
-    desc: Preview what sync would change (no writes)
+    desc: "Preview what sync would change (no writes) (usage: task sync-dry [-- --only SECTION])"
     cmds:
-      - bash scripts/sync-from-claude.sh --dry-run
+      - bash scripts/sync-from-claude.sh --dry-run {{.CLI_ARGS}}
 
   gen-marketplace:
     desc: Regenerate .claude-plugin/marketplace.json from plugins/*
