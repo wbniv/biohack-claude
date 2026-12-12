@@ -17,7 +17,7 @@ Both parts are optional and the tier comes last::
     - [wip T2]       in progress, tier 2
     - [verify T3]    awaiting verification, tier 3
     - [wip]          in progress, unranked
-    - [x]            done
+    - ✅             done
 
 Done lines deliberately carry no tier — the tier is a dispatch input, not a
 historical record, and Done lines are already length-capped at ~130 chars.
@@ -52,10 +52,10 @@ __all__ = [
 ]
 
 
-#: Full task line: indent, bullet, status bracket, text.
-#: Groups: 1=indent, 2=status (None|x|X|wip|verify), 3=tier (None|T0..T5), 4=text
+#: Full task line: indent, bullet, marker, text. Completed items use a real
+#: checkmark; legacy ``[x]`` remains readable during migration.
 TASK_RE = re.compile(
-    r'^(\s*)[-*] \[\s*(x|X|wip|verify)?\s*(T[0-5])?\s*\]\s+(.+)$'
+    r'^(\s*)[-*] (?:(✅)|\[\s*(x|X|wip|verify)?\s*(T[0-5])?\s*\])\s+(.+)$'
 )
 
 #: Just the tier token, for validation.
@@ -88,7 +88,7 @@ class Marker:
 
     Attributes:
         indent:  leading whitespace, preserved on re-render
-        status:  None | 'wip' | 'verify' | 'x'  ('X' is normalised to 'x')
+        status:  None | 'wip' | 'verify' | 'x' (internal value for visible ✅)
         tier:    None | 'T0'..'T5'
         text:    everything after the bracket, agent stamp included
     """
@@ -132,7 +132,9 @@ def parse_marker(line):
     m = TASK_RE.match(line.rstrip('\n'))
     if not m:
         return None
-    indent, status, tier, text = m.groups()
+    indent, checked, status, tier, text = m.groups()
+    if checked:
+        status = 'x'
     if status:
         status = status.lower()
     return Marker(indent=indent, status=status, tier=tier, text=text)
@@ -141,9 +143,11 @@ def parse_marker(line):
 def render_marker(status, tier, text, indent=''):
     """Render a status bracket back to a TODO line.
 
-    Empty status *and* empty tier render as `- [ ]` (the legacy open form), so
-    round-tripping an unranked item is lossless.
+    Done renders as ``- ✅``. Empty status *and* empty tier render as ``- [ ]``
+    (the legacy open form), so round-tripping an unranked item is lossless.
     """
+    if status and status.lower() == 'x':
+        return f'{indent}- ✅ {text}'
     inner = ' '.join(p for p in (status, tier) if p) or ' '
     return f'{indent}- [{inner}] {text}'
 

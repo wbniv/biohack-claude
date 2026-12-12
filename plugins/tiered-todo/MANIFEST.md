@@ -11,11 +11,10 @@ Regenerate with `task bundle-todo` (or `scripts/bundle-tiered-todo.sh`).
 | `agents/t2-sonnet-high.md` | `~/.claude/agents/t2-sonnet-high.md` |
 | `agents/t3-opus-med.md` | `~/.claude/agents/t3-opus-med.md` |
 | `agents/t4-opus-high.md` | `~/.claude/agents/t4-opus-high.md` |
-| `commands/todo.md` | `~/.claude/commands/todo.md` |
-| `commands/next.md` | `~/.claude/commands/next.md` |
-| `commands/verify.md` | `~/.claude/commands/verify.md` |
+| `commands/todo.md` | `~/.claude/commands/todo.md`, with `rules/process/` inlined |
+| `commands/next.md` | `~/.claude/commands/next.md`, with `rules/process/` inlined |
+| `commands/verify.md` | `~/.claude/commands/verify.md`, with `rules/process/` inlined |
 | `hooks/no-fable-subagent.sh` | `~/python-tui-lib/hooks/no-fable-subagent.sh` |
-| `hooks/rank-requires-fable.sh` | `~/python-tui-lib/hooks/rank-requires-fable.sh` |
 | `hooks/todo-conformance.sh` | `~/python-tui-lib/hooks/todo-conformance.sh` |
 | `hooks/todo-reminder.sh` | `~/python-tui-lib/hooks/todo-reminder.sh` |
 | `lib/tuilib/todo_format.py` | `~/python-tui-lib/tuilib/todo_format.py` |

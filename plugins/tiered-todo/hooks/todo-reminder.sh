@@ -17,7 +17,17 @@
 # interpolated multi-line grep output straight into a JSON string literal, so
 # every emission carried raw newlines and was rejected as invalid JSON — this
 # hook silently did nothing from the day it was written. jq does the escaping.
+#
+# stop_hook_active guard: emitting additionalContext from a Stop hook CONTINUES
+# the conversation, and this hook fires on every stop — without the guard the
+# model is re-invoked in an endless reminder loop (observed 2026-07-27, the day
+# the JSON above first validated; the rejected payload had been masking it).
 set -euo pipefail
+
+input=$(cat || true)
+if [[ $(jq -r '.stop_hook_active // false' <<<"$input" 2>/dev/null || echo false) == "true" ]]; then
+  exit 0
+fi
 
 root=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
 todos=$(grep -m5 -E '^- \[[[:space:]]*(wip|verify)?[[:space:]]*(T[0-5])?[[:space:]]*\]' \
@@ -27,8 +37,9 @@ todos=$(grep -m5 -E '^- \[[[:space:]]*(wip|verify)?[[:space:]]*(T[0-5])?[[:space
 
 jq -n --arg todos "$todos" '{
   hookSpecificOutput: {
+    hookEventName: "Stop",
     additionalContext: (
-      "When suggesting next steps, reference open TODO items. The bracket carries status and delegation tier — dispatch each to its tier agent (unranked = T3); see ~/CLAUDE.md — Delegation:\n"
+      "When suggesting next steps, reference open TODO items. The bracket carries status and delegation tier — dispatch each to its tier agent (unranked = T3); see rules/process/delegation.md in the Claude config dir:\n"
       + $todos
     )
   }

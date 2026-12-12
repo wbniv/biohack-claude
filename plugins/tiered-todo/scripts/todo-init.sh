@@ -75,7 +75,7 @@ TODO="$DIR/TODO.md"
 # every upstream sync. ~/tilemap-studio is the case that taught us — a fork of
 # Rangi42/tilemap-studio whose `## Features` wishlist Rangi wrote in 2019.
 if [[ -f "$TODO" ]] && git -C "$DIR" rev-parse --git-dir >/dev/null 2>&1; then
-    first=$(git -C "$DIR" log --reverse --format='%an' -- TODO.md 2>/dev/null | head -1)
+    first=$(git -C "$DIR" log --reverse --format='%an' -- TODO.md 2>/dev/null | head -1 || true)
     us=$(git -C "$DIR" config user.name 2>/dev/null || true)
     if [[ -n "$first" && -n "$us" && "$first" != "$us" ]]; then
         echo "todo-init: refusing — $TODO was created by '$first', not you." >&2
@@ -91,24 +91,31 @@ if [[ -s "$TODO" && "$FORCE" -eq 0 ]]; then
     echo "todo-init: $TODO already exists and is non-empty — not overwriting." >&2
     echo "  To migrate a legacy file, run '/todo sweep' in that project (it" >&2
     echo "  reorganises the content). Use --force only to discard it." >&2
-    exit 1
-fi
-
-rendered=$(sed "s|{{PROJECT}}|$PROJECT|g" "$TEMPLATES/TODO.md")
-
-if [[ "$DRY" -eq 1 ]]; then
-    echo "--- would write $TODO ---"
-    printf '%s\n' "$rendered"
+    # Not fatal on its own: --plan scaffolds alongside an existing TODO.md
+    # (see rules/process/todo.md — Scaffolding and conformance). Only exit if there is
+    # nothing else for this invocation to do.
+    [[ -n "$PLAN" ]] || exit 1
 else
-    printf '%s\n' "$rendered" > "$TODO"
-    echo "todo-init: wrote $TODO"
+    rendered=$(sed "s|{{PROJECT}}|$PROJECT|g" "$TEMPLATES/TODO.md")
+
+    if [[ "$DRY" -eq 1 ]]; then
+        echo "--- would write $TODO ---"
+        printf '%s\n' "$rendered"
+    else
+        printf '%s\n' "$rendered" > "$TODO"
+        echo "todo-init: wrote $TODO"
+    fi
 fi
 
 # --- optional plan ---------------------------------------------------------
 if [[ -n "$PLAN" ]]; then
     slug=$(echo "$PLAN" | tr '[:upper:] ' '[:lower:]-' | tr -cd 'a-z0-9-' | sed 's/--*/-/g; s/^-//; s/-$//')
     [[ -n "$slug" ]] || { echo "error: --plan topic produced an empty slug" >&2; exit 2; }
-    today=$(date -u +%F)
+    # Local calendar date, not UTC: plan filenames should match the day the
+    # work happened on the way every other doc/commit in this workspace dates
+    # itself, and the user's TZ (Asia/Bangkok, UTC+7) means `date -u` names
+    # plans a day behind for the first 7 hours of every local day.
+    today=$(date +%F)
     plan_path="$DIR/docs/plans/$today-$slug.md"
     title="${PLAN^}"   # capitalise first char; bash builtin beats a sed round-trip
 

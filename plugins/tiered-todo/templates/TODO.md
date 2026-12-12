@@ -20,7 +20,7 @@ to dispatch to the cheapest model that can do the work:
 Ranking is itself `T5`: the orchestrator assigns tiers inline and never delegates that
 step, at any scale. Only `## Open` carries tiers — Watch, Parked and Done items are not
 dispatchable, and an item returning from Watch or Parked is ranked fresh. Full rubric:
-`~/CLAUDE.md` — Delegation.
+`rules/process/delegation.md` in the Claude config dir.
 
 Plan-first: non-trivial work gets a `docs/plans/YYYY-MM-DD-<topic>.md` and an entry here.
 Check conformance with `task todo:lint`.
@@ -37,7 +37,8 @@ trigger that promotes it back to Open._
 ## Parked
 
 _Nothing parked. Entries here are plain bullets — intentionally shelved work, with the
-condition that would unpark it._
+condition that would unpark it. A parked bullet may keep its tier (`- [T3] …`) so the
+ranking work is not thrown away; re-check it when the item is unparked._
 
 ## Done
 

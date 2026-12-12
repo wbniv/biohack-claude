@@ -20,6 +20,17 @@ the pattern once and list two or three representative paths; do not enumerate ev
 Reference existing helpers to reuse, with paths. In this workspace shared scripts and hooks
 live in `~/python-tui-lib/` and are referenced by path, never copied.
 
+## Diagrams
+
+**Required for any plan whose change connects more than one part.** Draw the mechanism in Mermaid,
+one diagram per question the reader will have: a **flow** from entry point to outcome, a **sequence**
+when order or timing matters, a **state diagram** when something has modes, and for a command-driven
+workflow the commands or actions each step produces. Put each next to the text it explains. Use
+`<br/>` for line breaks and quote any label containing `@`. Open the rendered page and confirm each
+one drew: `md-to-html.sh` falls back to a plain code block and prints a
+`Warning: mermaid.ink render failed` line when one does not. A plan so small it has no moving parts
+says so in one line and drops this section.
+
 ## Mockups
 
 **Required for any change with a visible surface** — UI, a rendered page, a CLI's
@@ -39,7 +50,9 @@ docs/plans/2026-07-27-my-topic/        ← its bundle
 
 `md-to-html.sh` gives any `FOO.md` with a co-named `FOO/` an asset panel at the bottom
 of the rendered page, and embeds each self-contained `.html` as a **live sandboxed
-iframe** — so the reader sees the mockup running, not its source.
+iframe** — so the reader sees the mockup running, not its source. A page the body
+links to (text link or linked thumbnail) is shown live **inline**, right after the
+paragraph that first refers to it; the links jump to it and the panel points up to it.
 
 Rules that make it actually render:
 
@@ -47,11 +60,12 @@ Rules that make it actually render:
   images — relative asset references are *not* inlined and come out blank.
 - **Design to a 1440×900 logical canvas.** The viewer scales it to fit.
 - **Ship a `.png` beside each `.html`** with the same basename, so the plan body can show
-  a thumbnail that links through to the interactive version.
+  a linked thumbnail: on screen the live page takes its place, and in print the PNG shows.
 - **Budget:** under 512 KB per HTML file, 2 MB per image, 8 MB across the whole bundle.
 - Start from [`~/python-tui-lib/templates/todo/mockup.html`](../../../python-tui-lib/templates/todo/mockup.html).
 
-Reference each one in the body as a linked thumbnail, so it reads inline *and* opens:
+Reference each one in the body as a linked thumbnail, alone in its paragraph, so it runs
+inline on screen *and* prints as a picture:
 
 ```markdown
 [![Dark settings panel](2026-07-27-my-topic/settings-dark.png)](2026-07-27-my-topic/settings-dark.html)

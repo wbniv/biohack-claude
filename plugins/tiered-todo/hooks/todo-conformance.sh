@@ -14,7 +14,7 @@
 # reached zero errors, which was the agreed gate for turning it on.
 #
 # Errors are structural and always fixable: a stray [x] outside ## Done, an
-# unranked open item, a missing bucket, a tier on a Watch/Parked bullet.
+# unranked open item, a missing bucket, a tier on a Watch bullet.
 # Warnings stay advisory because several are legitimately unfixable — a Done
 # line with no date, plan or commit to derive one from cannot be put in
 # canonical form without inventing data, and inventing it is worse.
@@ -63,7 +63,7 @@ out=$(python3 "$LINT" --quiet "$file" 2>&1) && status=0 || status=$?
 [[ -n "$out" ]] || exit 0
 
 if [[ "$status" -ne 0 ]]; then
-    printf 'TODO.md conformance FAILED — fix before continuing (see ~/CLAUDE.md — Delegation, and /todo Format rules):\n%s\n' "$out" >&2
+    printf 'TODO.md conformance FAILED — fix before continuing (see rules/process/todo.md and delegation.md in the Claude config dir, and /todo Format rules):\n%s\n' "$out" >&2
     printf '\nMechanical fixes: python3 %s --fix %q\nDeliberate house convention: add <!-- todo-lint: disable=<check> --> to the file.\n' "$LINT" "$file" >&2
     exit 2
 fi

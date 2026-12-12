@@ -10,10 +10,11 @@ both, so conformance stops being something each session re-derives by hand.
 Checks
 ------
     buckets     the four canonical `##` sections exist, in order
-    stray-done  no `[x]` outside `## Done`
+    stray-done  no `✅` outside `## Done`
     open-rank   every open item in `## Open` carries a tier
-    bucket-tier only `## Open` carries tiers; Watch/Parked are plain bullets
-    done-form   `- [x] YYYY-MM-DD — [slug] …`, newest first, no tier
+    bucket-tier `## Open` carries tiers; `## Parked` may keep a bare tier (`- [T3] …`, the rank
+                at parking time); `## Watch` is plain bullets; no other marker outside Open
+    done-form   `- ✅ YYYY-MM-DD — [slug] …`, newest first, no tier
     stamp       `<!-- agent:… -->` only on `[wip …]` items
     sections    no unexpected top-level `##` (`## Inbox` is sanctioned)
 
@@ -26,8 +27,8 @@ Exit status
     1   violations found
     2   usage error
 
-`--fix` applies the mechanical subset only: stripping markers from Watch/Parked
-bullets and normalising `[~]` to `[wip]`. It will never assign a tier -- ranking
+`--fix` applies the mechanical subset only: stripping markers from Watch bullets (and
+from Parked bullets other than a bare tier) and normalising `[~]` to `[wip]`. It will never assign a tier -- ranking
 is T5 and belongs to the orchestrator.
 """
 
@@ -60,7 +61,7 @@ MAX_PER_CHECK = 5
 #: it from — so a blanket stray-done rule would keep that file permanently red
 #: and train everyone to ignore the linter.
 DIRECTIVE_RE = re.compile(r"<!--\s*todo-lint:\s*disable=([a-z0-9,\- ]+)\s*-->")
-DONE_RE = re.compile(r"^- \[x\] (\d{4}-\d{2}-\d{2}|\?{4}-\?{2}-\?{2}) — \[[a-z0-9-]+\] ")
+DONE_RE = re.compile(r"^- ✅ (\d{4}-\d{2}-\d{2}|\?{4}-\?{2}-\?{2}) — \[[a-z0-9-]+\] ")
 STAMP_RE = re.compile(r"<!--\s*agent:")
 
 
@@ -183,16 +184,19 @@ def scan(path):
             continue
 
         if m.done and section != "Done":
-            add("ERROR", "stray-done", i, f"[x] item outside ## Done (in ## {section})")
+            add("ERROR", "stray-done", i, f"✅ item outside ## Done (in ## {section})")
         if section == "Open" and m.open and not m.tier:
             add("ERROR", "open-rank", i, "open item has no delegation tier")
-        if section in ("Watch", "Parked"):
-            add("ERROR", "bucket-tier", i, f"## {section} must be plain bullets — found a marker")
+        if section == "Watch":
+            add("ERROR", "bucket-tier", i, "## Watch must be plain bullets — found a marker")
+        if section == "Parked" and (m.status or not m.tier):
+            add("ERROR", "bucket-tier", i,
+                "## Parked bullets are plain or carry only a bare tier ([T3]) — found another marker")
         if section == "Done":
             if m.tier:
                 add("ERROR", "done-form", i, "Done line carries a tier; tiers are dispatch inputs")
             if not DONE_RE.match(raw.strip()):
-                add("WARN", "done-form", i, "not `- [x] YYYY-MM-DD — [slug] …`")
+                add("WARN", "done-form", i, "not `- ✅ YYYY-MM-DD — [slug] …`")
             d = re.search(r"(\d{4}-\d{2}-\d{2})", raw)
             if d:
                 done_dates.append((i, d.group(1)))
@@ -248,7 +252,8 @@ def fix(path, lines):
             continue
         if section in ("Watch", "Parked"):
             m = parse_marker(raw)
-            if m:
+            # A Parked bullet may keep a bare tier (the rank at parking time).
+            if m and not (section == "Parked" and m.tier and not m.status):
                 lines[i] = f"{m.indent}- {m.text}"
                 changed += 1
     if changed:
