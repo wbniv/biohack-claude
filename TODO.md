@@ -16,7 +16,6 @@ default. See `~/CLAUDE.md` — Delegation.
 ## Open
 
 - [ ] **Publish `house-rules` and `instructions/`.** After Will reviews the files going public: push this repo, run `task check-source-links` in biohack.net, then `task bump`. See [plan](docs/plans/2026-12-12-share-claude-instructions.md).
-- [ ] **Split `AGENTS.md` for publication.** Move its personal and legal facts into a private file it points to, so the rest can join `instructions/`. See [plan](docs/plans/2026-12-12-share-claude-instructions.md#follow-ups).
 - [ ] **Review memories before the next memory sync.** The fixed sync path would add 219 memories and delete 145, many personal (tax, visa, legal, people); draft `memories/.shareignore` first. See [plan](docs/plans/2026-12-12-share-claude-instructions.md#follow-ups).
 
 ## Watch
@@ -37,7 +36,9 @@ _Nothing recorded yet._
 _Auto-added from plan "Out of scope"/"Deferred" sections at commit time. Triage each into M1/M2/etc. and delete it here — it will not come back._
 
 <!-- BEGIN auto-captured-deferrals (managed by audit-plan-deferrals.sh — triage these into the curated sections above; the fingerprint ledger means a deleted item is NOT re-added) -->
+- ✅ 2026-12-12 — [agents-md-split] Personal, legal and local facts moved to `~/AGENTS.private.md`; public half syncs to `instructions/` with a leak guard. See [plan](docs/plans/2026-12-12-share-claude-instructions.md#follow-ups).
 - ✅ 2026-12-12 — [tiered-todo-config-dir] `bundle-tiered-todo.sh` reads `$CLAUDE_CONFIG_DIR` and inlines `rules/process/`. See [plan](docs/plans/2026-12-12-share-claude-instructions.md).
 - [ ] **(triage)** A hooks plugin for `md-nbsp-lint`, `convention-pointer` and `tf-blocker` (they depend on python-tui-lib). — _from [2026-12-12-share-claude-instructions.md](docs/plans/2026-12-12-share-claude-instructions.md)_  <!-- fp:84c0fecddef87521 -->
 - [ ] **(triage)** Automatic updates via a SessionStart hook, as the prior art does. — _from [2026-12-12-share-claude-instructions.md](docs/plans/2026-12-12-share-claude-instructions.md)_  <!-- fp:024b83269c118115 -->
+- [ ] **(triage)** ~~**Split `AGENTS.md`.** Move its personal and legal facts into a private file it points to, so the rest can be published with `instructions/`.~~ Done 2026‑12‑12: `~/AGENTS.private.md` (home `e6784030`); the sync rewrites the links and refuses any `/home/will` (`7fd408b`). — _from [2026-12-12-share-claude-instructions.md](docs/plans/2026-12-12-share-claude-instructions.md)_  <!-- fp:ce2291f100e9a04e -->
 <!-- END auto-captured-deferrals -->
