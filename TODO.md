@@ -15,7 +15,9 @@ default. See `~/CLAUDE.md` — Delegation.
 
 ## Open
 
-- [ ] **Publish `house-rules` and `instructions/`.** After Will reviews the files going public: push this repo, run `task check-source-links` in biohack.net, then `task bump`. See [plan](docs/plans/2026-12-12-share-claude-instructions.md).
+- [T4] **Make `instructions/` publishable.** Rewrite it for a stranger instead of copying it verbatim: links that resolve (19 of 47 do not), no local tools (72 mentions), no dated quotes or personal examples (passport packets, Thai, `฿`), harness rules left out. The work lives on the unpushed local branch `publish-prep`; main ignores `/instructions/` until then. See [plan](docs/plans/2026-12-12-share-claude-instructions.md).
+- [T3] **Test `house-rules` end to end.** `/plugin install` from the marketplace into a clean `CLAUDE_CONFIG_DIR`, run the installer, confirm the rules load; fix the plan's failing step 4. On `publish-prep`. See [plan](docs/plans/2026-12-12-share-claude-instructions.md).
+- [T5] **Publish `house-rules` and `instructions/` after Will's review.** Write the README section for a stranger (what it is, who it is for, what it assumes), drop `/instructions/` from `.gitignore`, merge `publish-prep`, push, `task check-source-links`, `task bump` in biohack.net (its card commit `fd219eb` is pushed but not deployed). Ask about the push by name: this repo is public.
 - [ ] **Review memories before the next memory sync.** The fixed sync path would add 219 memories and delete 145, many personal (tax, visa, legal, people); draft `memories/.shareignore` first. See [plan](docs/plans/2026-12-12-share-claude-instructions.md#follow-ups).
 
 ## Watch

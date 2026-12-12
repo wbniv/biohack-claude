@@ -58,16 +58,6 @@
       "source": "./plugins/claude-housekeeping"
     },
     {
-      "name": "house-rules",
-      "description": "Will's house style as Claude Code rules: dates, links, typography, print, Bash, awk. Self-removes after install.",
-      "author": {
-        "name": "Will Norris",
-        "url": "https://biohack.net"
-      },
-      "category": "personal",
-      "source": "./plugins/house-rules"
-    },
-    {
       "name": "iam-bootstrap",
       "description": "Set up AWS IAM credentials for a new project \u2014 Terraform user, state backend, and self-narrowing permissions.",
       "author": {

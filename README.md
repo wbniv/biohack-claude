@@ -64,16 +64,6 @@ Then install any plugin individually:
 commands from Will's personal Claude Code setup. Install only if you want the same
 terminal UX (orange tab on stop, reset on prompt submit).
 
-| Plugin | What it does |
-|--------|-------------|
-| [`house-rules`](plugins/house-rules/) | Will's house style as Claude Code rules — dates, links, document typography and print layout, Bash, awk, Markdown and Mermaid gotchas. One-shot installer copies them into your `rules/` folder and self-removes. |
-
-## ▤ instructions
-
-[`instructions/`](instructions/) holds Will's `CLAUDE.md`, every rule file and the public
-half of his Codex `AGENTS.md`, as reference. Claude Code **does not** load them from here:
-copy what you want into your own `rules/`, or install the portable part with `house-rules`.
-`AGENTS.private.md` (personal and legal facts) and plans are never published. See [instructions/README.md](instructions/README.md).
 
 ## ◐ memories
 

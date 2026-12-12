@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/biohack-claude/commit/7fd408b) | instructions: publish the public half of AGENTS.md |
 | [2026-12-12](https://github.com/wbniv/biohack-claude/commit/bff2452) | house-rules plugin and instructions/ reference copy |
 | [2026-07-19](https://github.com/wbniv/biohack-claude/commit/6e92039) | chore: repoint references after the ~/SRC → ~/ flattening |
 | [2026-06-24](https://github.com/wbniv/biohack-claude/commit/b72b2f8) | feat(site-gen): rewrite /claude/ generator to emit claude.astro cards |
@@ -10,6 +11,11 @@
 | [2026-05-23](https://github.com/wbniv/biohack-claude/commit/46b2fff) | feat: initial biohack-claude marketplace |
 
 <!--history-meta v1
+7fd408b	author	Will Norris
+7fd408b	added	4
+7fd408b	deleted	4
+7fd408b	files	1
+7fd408b	body	- sync-from-claude.sh --only instructions copies ~/AGENTS.md (never\n  AGENTS.private.md), rewrites its rule links to rules/ and turns its\n  link to the private file into plain text; fails if /home/will or that\n  link survives the rewrite.\n- instructions/AGENTS.md: first sync.\n- instructions/README.md and README.md say what is and is not published.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPQ8TAesjzbLaCmmm9
 bff2452	author	Will Norris
 bff2452	added	12
 bff2452	deleted	1

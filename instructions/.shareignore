@@ -1,3 +1,0 @@
-# Files excluded from the instructions/ sync (scripts/sync-from-claude.sh).
-# One pattern per line, rsync --exclude format, relative to the rules/ folder
-# or naming CLAUDE.md. Use it for a rule that holds anything not for publication.

@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 *.pyo
 .DS_Store
+
+# Held until the local publish-prep branch is ready (2026-12-12): `task sync` writes here.
+/instructions/
