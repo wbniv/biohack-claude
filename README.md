@@ -70,10 +70,10 @@ terminal UX (orange tab on stop, reset on prompt submit).
 
 ## ▤ instructions
 
-[`instructions/`](instructions/) holds Will's `CLAUDE.md` and every rule file, verbatim,
-as reference. Claude Code **does not** load them from here: copy what you want into your
-own `rules/`, or install the portable part with `house-rules`. `AGENTS.md` and plans are
-never published. See [instructions/README.md](instructions/README.md).
+[`instructions/`](instructions/) holds Will's `CLAUDE.md`, every rule file and the public
+half of his Codex `AGENTS.md`, as reference. Claude Code **does not** load them from here:
+copy what you want into your own `rules/`, or install the portable part with `house-rules`.
+`AGENTS.private.md` (personal and legal facts) and plans are never published. See [instructions/README.md](instructions/README.md).
 
 ## ◐ memories
 

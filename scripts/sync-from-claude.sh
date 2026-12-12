@@ -9,8 +9,9 @@ set -euo pipefail
 # Sections:
 #   memories      global + per-project memories → memories/   (memories/.shareignore)
 #   settings      settings.json                 → personal-config/
-#   instructions  ~/CLAUDE.md + rules/**/*.md   → instructions/ (instructions/.shareignore)
-# Never synced: AGENTS.md (personal and legal facts) and plans.
+#   instructions  ~/CLAUDE.md + ~/AGENTS.md + rules/**/*.md → instructions/
+#                 (instructions/.shareignore)
+# Never synced: AGENTS.private.md (personal and legal facts) and plans.
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-${HOME}/.claude}"
@@ -131,7 +132,24 @@ if want instructions; then
     --prune-empty-dirs "${CLAUDE_DIR}/rules/" "$INSTRUCTIONS/rules/"
   # CLAUDE.md links its rule files as .config/claude/will/rules/…; here they sit at rules/….
   [[ -n "$DRY_RUN" ]] || sed -i 's#](\.config/claude/will/rules/#](rules/#g' "$INSTRUCTIONS/CLAUDE.md"
-  echo "synced CLAUDE.md + rules → instructions/"
+
+  # AGENTS.md (Codex's instructions) is the public half; AGENTS.private.md is never copied.
+  # Its absolute rule links become rules/…, and its link to the private file, which
+  # would dangle here, becomes plain text.
+  agents_public="$(sed -e 's#](/home/will/\.config/claude/will/rules/#](rules/#g' \
+    -e 's#\[AGENTS\.private\.md\](AGENTS\.private\.md)#`AGENTS.private.md`#g' "${HOME}/AGENTS.md")"
+  # Backstop: nothing local may survive the rewrite.
+  if grep -nF -e '/home/will' -e "${HOME}/" -e '](AGENTS.private.md)' <<<"$agents_public" >&2; then
+    echo "ERROR: ~/AGENTS.md still holds local paths after the rewrite (lines above); not synced" >&2
+    exit 1
+  fi
+  if [[ -n "$DRY_RUN" ]]; then
+    printf '%s\n' "$agents_public" | cmp -s - "$INSTRUCTIONS/AGENTS.md" \
+      && echo "AGENTS.md unchanged" || echo "would sync AGENTS.md → instructions/AGENTS.md"
+  else
+    printf '%s\n' "$agents_public" > "$INSTRUCTIONS/AGENTS.md"
+  fi
+  echo "synced CLAUDE.md + AGENTS.md + rules → instructions/"
 fi
 
 echo ""
