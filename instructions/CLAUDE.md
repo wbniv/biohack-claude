@@ -23,7 +23,8 @@ or written. Add a new aesthetic, single-language, domain, process or harness rul
   scratch trees).
 - **Process**, how one kind of work is run: [todo](rules/process/todo.md) (`TODO.md` grammar,
   Done lines, `[verify]` items, plan verification), [plans](rules/process/plans.md) (mockups and
-  diagrams), [delegation](rules/process/delegation.md) (tiers and dispatch).
+  diagrams), [delegation](rules/process/delegation.md) (tiers and dispatch),
+  [worktrees](rules/process/worktrees.md) (where worktrees and scratch live, and when they leave).
 - **Harness**, workarounds for how a tool behaves today, each with a re-check:
   [Claude Code](rules/harness/claude-code.md) (always),
   [md renderer](rules/harness/md-renderer.md) (also the `task md` workflow),
@@ -81,7 +82,7 @@ in a directory, and why.
 
 **Regression guard.** When the user reports a bug, propose a test that would catch it and include it in the same commit as the fix. Never regress on the same problem twice.
 
-**Worktree-based feature workflow.** For non-trivial work, start a git worktree per feature so dev ports and generated files don't collide between in-flight tasks. Each project should have `task feature-start NAME=<slug>` / `task feature-finish`. **This goes double for investigations** — measurements, spikes, probes, "what happens if…" experiments belong on a **throwaway-able branch in its own worktree**, never on `main`'s working copy: an investigation often concludes "DEFER / nothing to build", so a dead-end stays disposable (`git worktree remove` + `git branch -D`), and on a hot shared tree (concurrent agents leaving files dirty mid-edit) the separate worktree gives a clean checkout and clean commits with no surgical foreign-hunk staging. Keep only the durable artifacts (the measurement script, the recorded verdict) by merging them back; throw the rest away. If the worktree lacks a built toolchain, reach the main checkout's via an env override rather than rebuilding.
+**Worktrees and scratch have a home and an end.** Non-trivial work and investigations get their own worktree in `<repo>/.worktrees/<slug>`, never beside the repo or in `/tmp`; scratch goes in `~/tmp`. Remove both when the work lands. The workflow is in [worktrees.md](rules/process/worktrees.md) (`convention-pointer.sh` names it on `git worktree add`); `task litter` lists leftovers, and `disk-hygiene.sh` removes the provably safe ones.
 
 ---
 

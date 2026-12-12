@@ -1,8 +1,14 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/biohack-claude/commit/e54cf0e) | Resync instructions/ and the tiered-todo bundle after CLAUDE.md step 6 |
 | [2026-12-12](https://github.com/wbniv/biohack-claude/commit/bff2452) | house-rules plugin and instructions/ reference copy |
 
 <!--history-meta v1
+e54cf0e	author	Will Norris
+e54cf0e	added	13
+e54cf0e	deleted	70
+e54cf0e	files	1
+e54cf0e	body	instructions/ gains rules/process/ (todo, plans, delegation) and\ndomains/containers.md and probing.md; CLAUDE.md shrinks to 13 KB. The\ntiered-todo plugin is regenerated: its commands now carry the\nrules/process conventions inlined, agents come from $CLAUDE_CONFIG_DIR,\nand rank-requires-fable.sh is gone (removed from the live setup on\n2026-12-11). Not pushed: publishing waits for Will's review.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPQ8TAesjzbLaCmmm9
 bff2452	author	Will Norris
 bff2452	added	173
 bff2452	deleted	0

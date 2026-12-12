@@ -10,6 +10,7 @@
 - To open a Markdown document for review, render it and open it in the browser with `task md -- {filename}`. Use this established renderer rather than opening the Markdown source in an editor or generating a separate HTML version, unless Will explicitly requests otherwise.
 - All `task` commands have Will's standing approval. Do not ask for routine command approval again. Invoke `task` directly so the saved command-prefix approval matches; avoid shell wrappers, redirection, pipes or command chaining around it. Read output from the execution session instead of adding shell redirection for logs.
 - Clean up after each task: close temporary windows, stop temporary processes, and remove disposable files and directories created for the work. Preserve requested deliverables and Will's existing state.
+- Put a git worktree in `<repo>/.worktrees/<slug>`, never beside the repo or in `/tmp` (tmpfiles deletes old files there one at a time and breaks the checkout), and scratch in `~/tmp/<slug>`. Remove the worktree with `git worktree remove` and delete its merged branch with `git branch -d` when the work lands. `task litter` lists what is left over.
 - Preserve an existing email subject when drafting a reply unless the user explicitly requests a new thread.
 - In email-draft metadata, identify every attachment with its absolute filesystem path.
 - After creating or revising any email draft, always open the copy-ready `.txt` file in the user's editor for review.
