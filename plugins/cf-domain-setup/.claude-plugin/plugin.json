@@ -1,5 +1,6 @@
 {
   "name": "cf-domain-setup",
+  "version": "1.0.0",
   "description": "Add a domain to Cloudflare on the free plan \u2014 scoped API token, zone creation, and activation polling via curl.",
   "category": "techops",
   "author": {

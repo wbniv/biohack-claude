@@ -1,5 +1,6 @@
 {
   "name": "statusline",
+  "version": "1.0.0",
   "description": "Two-line status line — account, model, effort, and cwd/branch up top; context, 5h/7d rate-limit bars with reset countdown, and session cost below. One-shot installer wires it into your settings and self-removes.",
   "category": "personal",
   "author": {

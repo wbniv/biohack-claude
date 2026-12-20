@@ -1,5 +1,6 @@
 {
   "name": "biohack-shell",
+  "version": "1.0.0",
   "description": "Tab colour hooks (session-start / stop / prompt-submit) and productivity slash commands from Will's personal Claude Code setup.",
   "category": "personal",
   "author": {

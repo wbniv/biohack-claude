@@ -1,5 +1,6 @@
 {
   "name": "package",
+  "version": "1.0.0",
   "description": "Package a program as a Debian-policy-compliant .deb for a foundry-style apt repo. Handles binaries, scripts, and source packages.",
   "category": "techops",
   "author": {

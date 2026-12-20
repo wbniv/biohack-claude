@@ -1,5 +1,6 @@
 {
   "name": "claude-housekeeping",
+  "version": "1.0.0",
   "description": "Audit Claude Code artifacts for drift \u2014 skills, hooks, memories, settings, and plans \u2014 across global ~/.claude and every project.",
   "category": "techops",
   "author": {

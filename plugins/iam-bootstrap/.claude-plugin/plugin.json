@@ -1,5 +1,6 @@
 {
   "name": "iam-bootstrap",
+  "version": "1.0.0",
   "description": "Set up AWS IAM credentials for a new project \u2014 Terraform user, state backend, and self-narrowing permissions.",
   "category": "techops",
   "author": {

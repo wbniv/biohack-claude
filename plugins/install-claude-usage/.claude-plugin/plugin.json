@@ -1,5 +1,6 @@
 {
   "name": "install-claude-usage",
+  "version": "1.0.0",
   "description": "Installs the Claude Usage Indicator for KDE Plasma 6 or GNOME Shell. Self-removes after verification.",
   "category": "techops",
   "featured": true,
