@@ -171,7 +171,7 @@
     "claude-housekeeping@biohack-claude": true,
     "iam-bootstrap@biohack-claude": true,
     "import-claude-design@biohack-claude": true,
-    "install-gnome-usage@biohack-claude": true,
+    "install-claude-usage@biohack-claude": true,
     "new-installer@biohack-claude": true,
     "new-web-apt-repo@biohack-claude": true,
     "package@biohack-claude": true

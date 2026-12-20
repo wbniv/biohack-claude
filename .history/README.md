@@ -1,5 +1,6 @@
 | Date | Change |
 |------|--------|
+| [2026-12-12](https://github.com/wbniv/biohack-claude/commit/b3738da) | Unpublish instructions/ and house-rules until they are ready |
 | [2026-12-12](https://github.com/wbniv/biohack-claude/commit/7fd408b) | instructions: publish the public half of AGENTS.md |
 | [2026-12-12](https://github.com/wbniv/biohack-claude/commit/bff2452) | house-rules plugin and instructions/ reference copy |
 | [2026-07-19](https://github.com/wbniv/biohack-claude/commit/6e92039) | chore: repoint references after the ~/SRC → ~/ flattening |
@@ -11,6 +12,11 @@
 | [2026-05-23](https://github.com/wbniv/biohack-claude/commit/46b2fff) | feat: initial biohack-claude marketplace |
 
 <!--history-meta v1
+b3738da	author	Will Norris
+b3738da	added	0
+b3738da	deleted	10
+b3738da	files	1
+b3738da	body	They were pushed on 2026-12-12 before they were fit for strangers:\ninstructions/ is a verbatim copy with 19 dangling links and 72 local-tool\nmentions, and house-rules has never been installed end to end. This\ncommit removes both, and the marketplace entry, from main; history\nkeeps them. The work continues on the unpushed local branch\npublish-prep, and /instructions/ is git-ignored on main so `task sync`\ncannot re-add it. TODO splits the publish into the remaining work.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01YEenqPQ8TAesjzbLaCmmm9
 7fd408b	author	Will Norris
 7fd408b	added	4
 7fd408b	deleted	4

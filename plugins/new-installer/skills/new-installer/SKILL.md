@@ -32,7 +32,7 @@ Ask for all of these in one message before doing anything:
 1. **Mode** — marketplace plugin or standalone command?
    - If marketplace: what is the repo handle (e.g. `alice/my-plugins`) and the short plugin name?
    - If standalone: where should the file land — project-local (`.claude/commands/`) or global (`~/.claude/commands/`)?
-2. **Command name** — kebab-case. Convention: start with `install-` to signal one-shot intent (e.g. `install-gnome-usage`, `install-volta`), but not required.
+2. **Command name** — kebab-case. The optional `install-` prefix signals one-shot intent (e.g. `install-claude-usage`, `install-volta`).
 3. **What it installs** — one sentence for the description.
 4. **Install steps** — the ordered bash commands. Ask the user to paste them or describe them precisely. Capture `mkdir -p`, clone URLs, symlink targets, enable/activate commands exactly as they should run.
 5. **Verification command** — a single command whose output confirms success (e.g. `gnome-extensions show <uuid>`, `which <binary>`, `<tool> --version`, `systemctl status <service>`). If none is obvious, ask.

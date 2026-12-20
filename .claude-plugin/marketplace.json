@@ -78,14 +78,14 @@
       "source": "./plugins/import-claude-design"
     },
     {
-      "name": "install-gnome-usage",
-      "description": "One-shot installer for the Claude Usage Indicator GNOME extension. Self-removes after install.",
+      "name": "install-claude-usage",
+      "description": "Installs the Claude Usage Indicator for KDE Plasma 6 or GNOME Shell. Self-removes after verification.",
       "author": {
         "name": "Will Norris",
         "url": "https://biohack.net"
       },
       "category": "techops",
-      "source": "./plugins/install-gnome-usage"
+      "source": "./plugins/install-claude-usage"
     },
     {
       "name": "new-installer",

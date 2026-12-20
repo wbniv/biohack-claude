@@ -46,11 +46,11 @@ Then install any plugin individually:
 |--------|-------------|
 | [`import-claude-design`](plugins/import-claude-design/) | Import a Claude Design export zip into site/ and deploy via tag-triggered CI |
 
-## 🐚 GNOME extensions
+## 🐚 Desktop indicators
 
 | Plugin | What it does |
 |--------|-------------|
-| [`install-gnome-usage`](plugins/install-gnome-usage/) | One-shot installer for the [Claude Usage Indicator](https://github.com/wbniv/claude-usage) — shows Claude.ai weekly usage % in the GNOME top panel. Self-removes after install. |
+| [`install-claude-usage`](plugins/install-claude-usage/) | One-shot installer for the [Claude Usage Indicator](https://github.com/wbniv/claude-usage). Shows weekly Claude.ai usage in a KDE Plasma 6 widget or GNOME Shell extension. |
 
 ## ▬ status line
 

@@ -8,12 +8,7 @@ Claude-related GNOME Shell extensions. Catalogued in `extensions.json`.
 
 ## Install
 
-Clone the repo and symlink (or copy) the `gnome-extension/` directory into
-`~/.local/share/gnome-shell/extensions/<uuid>/`, then enable via GNOME Extensions.
-
-```bash
-git clone https://github.com/wbniv/claude-usage
-ln -s "$PWD/claude-usage/gnome-extension" \
-  ~/.local/share/gnome-shell/extensions/claude-usage@indri.studio
-gnome-extensions enable claude-usage@indri.studio
-```
+Use [`install-claude-usage`](../plugins/install-claude-usage/)
+from your GNOME session to install the extension and its data service.
+Follow the [upstream setup instructions](https://github.com/wbniv/claude-usage#installation)
+to load the browser extension or install manually.
